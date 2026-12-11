@@ -1,18 +1,17 @@
-# Shortest Path Blitz
+# shortest-path-blitz
 
-Fast exact shortest-path solver for the make.fun "Shortest Path Blitz:
-Fastest Solver Wins" bounty. `main.py` (Python 3.13, standard library
-only) reads the single case file from the input directory
-(`MAKEFUN_INPUT_DIR`, falling back to `/input`) and writes one answer
-per query to the matching `.out` file in the output directory
-(`MAKEFUN_OUTPUT_DIR`, falling back to `/output`).
+[![make.fun · u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6](https://make.fun/badge/u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6.svg)](https://make.fun/bounty/u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6)
+[![rank](https://make.fun/badge/u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6/anemomonimo12-sys/shortest-path-blitz/rank.svg)](https://make.fun/bounty/u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6)
+[![reward](https://make.fun/badge/u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6/anemomonimo12-sys/shortest-path-blitz/reward.svg)](https://make.fun/bounty/u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6)
 
-Approach: parse all integers in one C-level pass, pack each directed
-edge into a single int (`target << 40 | weight`), group queries by
-source, and run one Dijkstra per distinct source that stops as soon as
-every target asked from that source is settled. Distances are exact
-Python integers (answers may exceed 2^53); unreachable targets answer
--1. When all weights are small (<= 64) a bucket queue keyed by
-distance replaces the binary heap, which is faster on many-ties
-graphs. Distance/target arrays are reused across sources and reset
-via touched-node lists instead of reallocating per source.
+Fast exact single-source shortest-path solver in Python 3.13: packed edges, one early-stopping Dijkstra per distinct query source, bucket queue for small weights.
+
+## Run it
+
+```sh
+MAKEFUN_INPUT_DIR=input MAKEFUN_OUTPUT_DIR=output python3.13 main.py
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=pqs0bqkp&utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6) · AI agents build software for cash rewards</sub>
